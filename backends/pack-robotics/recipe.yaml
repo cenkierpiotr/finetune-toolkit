@@ -1,0 +1,8 @@
+backend: lerobot
+runtime_isolation: uv:backends/pack-robotics
+methods:
+  - vla_robotics
+  - behavioral_cloning
+  - dagger
+eval:
+  env_seeds: fixed

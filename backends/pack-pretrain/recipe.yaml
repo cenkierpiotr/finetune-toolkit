@@ -1,0 +1,10 @@
+backend: torchtitan
+runtime_isolation: uv:backends/pack-pretrain
+optimizer: muon_adamw_hybrid
+schedule: wsd_annealing
+parallelism:
+  fsdp2: true
+  context_parallelism: optional
+checkpointing:
+  atomic: true
+  sigterm_exit_code: 75

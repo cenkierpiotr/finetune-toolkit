@@ -1,0 +1,7 @@
+backend: graph_sciml
+runtime_isolation: uv:backends/pack-graph-sciml
+methods:
+  - graph_neural_networks
+  - physics_informed_pinn
+  - causal_ml
+  - bayesian_probabilistic_ml

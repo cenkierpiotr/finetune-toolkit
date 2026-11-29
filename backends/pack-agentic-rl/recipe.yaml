@@ -1,0 +1,10 @@
+backend: verl
+runtime_isolation: oci:verl-ray-vllm
+algorithms:
+  - dr_grpo
+  - dapo
+  - gspo_cispo
+  - agentic_multi_turn_rl
+checkpointing:
+  atomic: true
+  sigterm_exit_code: 75

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and discussion
+    url: https://github.com/cenkierpiotr/ml-training-kit-2/discussions
+    about: Ask questions and discuss usage, training methods, and configuration with the community.
+  - name: Security vulnerabilities
+    url: https://github.com/cenkierpiotr/ml-training-kit-2/security
+    about: Please do not report security issues publicly. Use private vulnerability reporting instead.

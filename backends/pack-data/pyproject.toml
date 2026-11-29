@@ -1,0 +1,9 @@
+[project]
+name = "mltk-pack-data"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "datasketch>=1.6.5",
+    "distilabel>=1.5.0",
+    "presidio-analyzer>=2.2.0",
+]

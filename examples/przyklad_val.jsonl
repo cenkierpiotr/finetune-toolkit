@@ -1,0 +1,8 @@
+{"text": "Jak sprawdzić, czy model nauczył się czegoś nowego?", "label": "podstawy"}
+{"text": "Czym grozi zbyt duży współczynnik uczenia?", "label": "podstawy"}
+{"text": "Co mierzy dokładność klasyfikatora?", "label": "podstawy"}
+{"text": "Po co zapisujemy stan optymalizatora w pliku kontrolnym?", "label": "dostrojenie"}
+{"text": "Czym różni się adapter od pełnych wag modelu?", "label": "dostrojenie"}
+{"text": "Jakie zalety ma zapis wag w formacie safetensors?", "label": "dostrojenie"}
+{"text": "Co sprawdza bramka danych przed startem treningu?", "label": "dostrojenie"}
+{"text": "Dlaczego liczymy stratę na danych walidacyjnych?", "label": "podstawy"}

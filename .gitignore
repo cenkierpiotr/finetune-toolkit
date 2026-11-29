@@ -1,0 +1,35 @@
+# Python & virtualenvs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.pytest_cache/
+
+# Secrets & local env
+.env
+.env.local
+*.pem
+*.key
+
+# Private data & training artifacts
+private_data/
+runs/
+outputs/
+checkpoints/
+mlruns/
+wandb/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+
+# Local scratch & internal planning (never commit to public repo)
+.superpowers/
+.ai/
+docs/panel-review.md
+docs/superpowers/
+.DS_Store

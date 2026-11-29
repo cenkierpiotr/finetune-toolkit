@@ -1,0 +1,9 @@
+[project]
+name = "mltk-pack-eval"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "inspect-ai>=0.3.0",
+    "lighteval>=0.7.0",
+    "evalplus>=0.3.0",
+]

@@ -1,0 +1,16 @@
+{"text": "Czym jest uczenie maszynowe nadzorowane?", "label": "podstawy"}
+{"text": "Na czym polega uczenie przez wzmacnianie sygnałów nagrody?", "label": "podstawy"}
+{"text": "Co robi funkcja straty podczas optymalizacji modelu?", "label": "podstawy"}
+{"text": "Dlaczego dane dzielimy na część treningową i testową?", "label": "podstawy"}
+{"text": "Czym różni się regresja od klasyfikacji?", "label": "podstawy"}
+{"text": "Co oznacza pojęcie przeuczenia modelu, czyli overfitting?", "label": "podstawy"}
+{"text": "Po co stosuje się regularyzację wag sieci neuronowej?", "label": "podstawy"}
+{"text": "Czym jest gradient i do czego służy w uczeniu?", "label": "podstawy"}
+{"text": "Czym jest LoRA i kiedy warto jej użyć?", "label": "dostrojenie"}
+{"text": "Ile pamięci zajmuje adapter niskiego rzędu w porównaniu z całym modelem?", "label": "dostrojenie"}
+{"text": "Co to jest kwantyzacja wag do czterech bitów?", "label": "dostrojenie"}
+{"text": "Do czego służy douczanie instrukcyjne zwane SFT?", "label": "dostrojenie"}
+{"text": "Czym są pary preferencji w treningu DPO?", "label": "dostrojenie"}
+{"text": "Jak dobrać rzędowość macierzy w metodzie LoRA?", "label": "dostrojenie"}
+{"text": "Kiedy użyć rozgrzewki współczynnika uczenia, czyli warmupu?", "label": "dostrojenie"}
+{"text": "Co przyspiesza trening na kartach graficznych bez większej pamięci?", "label": "dostrojenie"}
