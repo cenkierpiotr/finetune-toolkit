@@ -23,7 +23,7 @@ env:
 jobs:
   test:
     name: Test (Python ${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, finetune-dell]
     timeout-minutes: 25
     strategy:
       fail-fast: false
