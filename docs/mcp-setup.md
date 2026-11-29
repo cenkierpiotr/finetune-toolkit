@@ -1,6 +1,6 @@
 # Konfiguracja MCP i zasady bezpieczeństwa
 
-`ml-training-kit` korzysta wyłącznie z gotowych serwerów MCP (bez własnego serwera treningowego). Domyślna konfiguracja w `.mcp.json` jest bezpieczna lokalnie i nie zawiera żadnych sekretów.
+`finetune-toolkit` korzysta wyłącznie z gotowych serwerów MCP (bez własnego serwera treningowego). Domyślna konfiguracja w `.mcp.json` jest bezpieczna lokalnie i nie zawiera żadnych sekretów.
 
 ## Zweryfikowane serwery MCP
 
@@ -94,4 +94,4 @@ Jeśli lokalny sprzęt nie wystarcza i chcesz zarządzać podami GPU przez MCP:
 3. **Brak surowych danych wrażliwych w MCP i chmurze**: nie przekazuj danych osobowych, wrażliwych ani poufnych do zdalnych serwerów MCP ani w nazwach eksperymentów.
 4. **Ograniczenia hooka prywatności i odpowiedzialności prawnej**:
    - Hook `hooks/privacy-guard.py` (blokujący oczywiste próby odczytu katalogu `private_data/`) jest wyłącznie **dodatkowym zabezpieczeniem** i **nie stanowi gwarancji prawnej ani bezpieczeństwa**.
-   - Paczka `ml-training-kit` nie wykonuje anonimizacji, nie zastępuje audytu bezpieczeństwa oraz **nie rozstrzyga podstawy prawnej RODO ani regulacji branżowych**. Za legalność przetwarzania danych i zgodność regulacyjną odpowiada użytkownik.
+   - Paczka `finetune-toolkit` nie wykonuje anonimizacji, nie zastępuje audytu bezpieczeństwa oraz **nie rozstrzyga podstawy prawnej RODO ani regulacji branżowych**. Za legalność przetwarzania danych i zgodność regulacyjną odpowiada użytkownik.

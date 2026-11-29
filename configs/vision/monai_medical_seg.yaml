@@ -1,7 +1,7 @@
 # UWAGA: szablon nieprzetestowany lokalnie (pierwsze wydanie ma przetestowaną ścieżkę tylko dla LLM).
 # ZASTRZEŻENIE PRAWNE (dane wrażliwe):
 # - Dane wrażliwe (osobowe, regulowane) podlegają RODO; model wspierający decyzje może podlegać regulacjom branżowym.
-# - Paczka ml-training-kit NIE ustala podstawy prawnej, NIE wykonuje anonimizacji ani oceny zgodności regulacyjnej.
+# - Paczka finetune-toolkit NIE ustala podstawy prawnej, NIE wykonuje anonimizacji ani oceny zgodności regulacyjnej.
 # - Surowe dane wrażliwe nie mogą trafiać do Claude Code, MCP ani chmury bez podstawy prawnej.
 # - Stosuj podział po identyfikatorze grupy (group split), nigdy losowo po przekrojach (slices).
 

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-label="Adapter trust tiers: verified_cpu adapters are tested end-to-end on CPU (3), verified_gpu adapters are tested live on GPU (0, gate in roadmap), runnable adapters materialize plans but need a smoke test (9 GPU packs), and reference methods are catalog cards without adapters (99).">
+<rect x="0.5" y="0.5" width="879" height="439" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<defs>
+<marker id="mS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker>
+</defs>
+<g font-family="system-ui, sans-serif">
+<text x="24" y="36" font-size="17" font-weight="700" fill="#0f172a">Adapter trust tiers</text>
+<text x="24" y="56" font-size="11" fill="#64748b">what you can run locally depends on the tier (see docs/matrix.html for the full 124-card matrix)</text>
+<g>
+<rect x="24" y="84" width="268" height="238" rx="9" fill="#f0fdf4" stroke="#15803d" stroke-width="1.4"/>
+<text x="40" y="112" font-size="13" font-weight="700" fill="#15803d">verified_cpu</text>
+<text x="40" y="130" font-size="10.5" fill="#166534">tested e2e on CPU</text>
+<g>
+<rect x="40" y="146" width="236" height="30" rx="5" fill="#dcfce7" stroke="#86efac"/>
+<text x="52" y="166" font-size="12" font-weight="600" fill="#14532d">trl_llm (LoRA on CPU)</text>
+</g>
+<g>
+<rect x="40" y="184" width="236" height="30" rx="5" fill="#dcfce7" stroke="#86efac"/>
+<text x="52" y="204" font-size="12" font-weight="600" fill="#14532d">dspy_gepa (prompt loop)</text>
+</g>
+<g>
+<rect x="40" y="222" width="236" height="30" rx="5" fill="#dcfce7" stroke="#86efac"/>
+<text x="52" y="242" font-size="12" font-weight="600" fill="#14532d">tabular_gbdt (tables)</text>
+</g>
+<text x="40" y="298" font-size="11" fill="#166534">safe to run: 139 tests + live runs</text>
+</g>
+<g>
+<rect x="308" y="84" width="268" height="238" rx="9" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="5 4" stroke-width="1.4"/>
+<text x="324" y="112" font-size="13" font-weight="700" fill="#64748b">verified_gpu</text>
+<text x="324" y="130" font-size="10.5" fill="#64748b">planned gate (roadmap)</text>
+<g>
+<rect x="324" y="146" width="236" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="336" y="166" font-size="12" fill="#64748b">NVIDIA CUDA templates</text>
+</g>
+<g>
+<rect x="324" y="184" width="236" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="336" y="204" font-size="12" fill="#64748b">AMD ROCm templates</text>
+</g>
+<g>
+<rect x="324" y="222" width="236" height="30" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="336" y="242" font-size="12" fill="#64748b">Apple MPS (LoRA)</text>
+</g>
+<text x="324" y="298" font-size="11" fill="#64748b">0 today: smoke test first on target HW</text>
+</g>
+<g>
+<rect x="592" y="84" width="264" height="238" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+<text x="608" y="112" font-size="13" font-weight="700" fill="#b45309">runnable / experimental</text>
+<text x="608" y="130" font-size="10.5" fill="#92400e">plans + validation, not live-tested</text>
+<g>
+<rect x="608" y="146" width="232" height="26" rx="5" fill="#fef3c7" stroke="#fcd34d"/>
+<text x="620" y="164" font-size="11.5" font-weight="600" fill="#78350f">agentic_rl_verl</text>
+</g>
+<g>
+<rect x="608" y="180" width="232" height="26" rx="5" fill="#fef3c7" stroke="#fcd34d"/>
+<text x="620" y="198" font-size="11.5" font-weight="600" fill="#78350f">pretrain_torchtitan</text>
+</g>
+<g>
+<rect x="608" y="214" width="232" height="26" rx="5" fill="#fef3c7" stroke="#fcd34d"/>
+<text x="620" y="232" font-size="11.5" font-weight="600" fill="#78350f">robotics_lerobot</text>
+</g>
+<g>
+<rect x="608" y="248" width="232" height="26" rx="5" fill="#fef3c7" stroke="#fcd34d"/>
+<text x="620" y="266" font-size="11.5" font-weight="600" fill="#78350f">graph_sciml + 5 domain packs</text>
+</g>
+<text x="608" y="298" font-size="11" fill="#92400e">9 packs: isolated uv/OCI runtime</text>
+</g>
+<line x1="292" y1="203" x2="304" y2="203" stroke="#475569" stroke-width="1.6" marker-end="url(#mS)"/>
+<line x1="576" y1="203" x2="588" y2="203" stroke="#475569" stroke-width="1.6" marker-end="url(#mS)"/>
+<g>
+<text x="24" y="352" font-size="12" font-weight="700" fill="#0f172a">How to read it</text>
+<circle cx="32" cy="372" r="5" fill="#15803d"/>
+<text x="46" y="376" font-size="11.5" fill="#334155">run now on this machine (CPU e2e tested)</text>
+<circle cx="32" cy="396" r="5" fill="#64748b"/>
+<text x="46" y="400" font-size="11.5" fill="#334155">needs target hardware first: smoke test + mltk resume-test</text>
+<circle cx="470" cy="372" r="5" fill="#b45309"/>
+<text x="484" y="376" font-size="11.5" fill="#334155">returns a plan, never starts paid work</text>
+<text x="484" y="400" font-size="11.5" fill="#64748b">reference cards (99) stay in the catalog without an adapter</text>
+</g>
+</g>
+</svg>

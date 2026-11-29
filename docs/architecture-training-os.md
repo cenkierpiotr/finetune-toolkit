@@ -1,6 +1,6 @@
 # Architektura Training OS (Filar A + B + C)
 
-Ten dokument opisuje ewolucje `ml-training-kit` z pojedynczego pluginu edukacyjnego w **Vendor-Agnostic Training OS**: warstwe orkiestracji i bezpieczenstwa nad istniejacymi silnikami open source.
+Ten dokument opisuje ewolucje `finetune-toolkit` z pojedynczego pluginu edukacyjnego w **Vendor-Agnostic Training OS**: warstwe orkiestracji i bezpieczenstwa nad istniejacymi silnikami open source.
 
 ## Trzy filary architektury
 

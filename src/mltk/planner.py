@@ -1,4 +1,4 @@
-"""Planer konfiguracji treningu pod sprzęt, cel, czas i budżet dla ml-training-kit."""
+"""Planer konfiguracji treningu pod sprzęt, cel, czas i budżet dla finetune-toolkit."""
 
 from __future__ import annotations
 

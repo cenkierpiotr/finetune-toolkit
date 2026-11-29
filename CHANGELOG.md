@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - More domain evaluators for the experiment loop.
 - Broader hardware smoke tests (AMD ROCm, Apple MPS).
 
+## [1.1.0] - 2026-11-30
+
+### Changed
+
+- Rename: ml-training-kit → finetune-toolkit. Device selection (auto/cpu/cuda), pyyaml deps fix in 5 packs, CI hardening (permissions, SHA pins, cache, concurrency, matrix 3.12+3.13), example dataset files, HELP.md step 0 and e2e path, secret scanner extended (+9 patterns, key files), README badges and comparison table, LICENSE MIT.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

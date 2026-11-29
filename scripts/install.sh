@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instalator środowiska Python dla ml-training-kit z przypiętymi wersjami pakietów.
+# Instalator środowiska Python dla finetune-toolkit z przypiętymi wersjami pakietów.
 # Obsługiwane profile: cpu | cuda | rocm | mac
 # Uwaga: profil cpu jest przetestowany lokalnie; cuda, rocm i mac są profilami referencyjnymi.
 
@@ -98,7 +98,7 @@ run_cmd() {
   fi
 }
 
-echo "[ml-training-kit] Profil: ${PROFILE} | Katalog venv: ${VENV_DIR}"
+echo "[finetune-toolkit] Profil: ${PROFILE} | Katalog venv: ${VENV_DIR}"
 if [[ "$PROFILE" != "cpu" ]]; then
   echo "[UWAGA] Profil '${PROFILE}' ma status: szablon nieprzetestowany lokalnie. Zweryfikuj kompatybilność sterowników GPU."
 fi
@@ -118,5 +118,5 @@ else
   run_cmd "${VENV_DIR}/bin/python" -m pip install --no-deps -e "${REPO_ROOT}"
 fi
 
-echo "[ml-training-kit] Zakończono (instalator: ${INSTALLER}, dry_run: ${DRY_RUN})."
-echo "[ml-training-kit] Kolejny krok: ${VENV_DIR}/bin/mltk doctor"
+echo "[finetune-toolkit] Zakończono (instalator: ${INSTALLER}, dry_run: ${DRY_RUN})."
+echo "[finetune-toolkit] Kolejny krok: ${VENV_DIR}/bin/mltk doctor"

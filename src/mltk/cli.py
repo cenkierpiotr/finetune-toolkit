@@ -1,4 +1,4 @@
-"""Wspólny interfejs CLI pakietu ml-training-kit.
+"""Wspólny interfejs CLI pakietu finetune-toolkit.
 
 Każda podkomenda ma flagę ``--json``: wypisuje dokładnie jeden obiekt JSON
 na stdout. Bez flagi wypisywany jest czytelny dla człowieka raport po polsku.
@@ -685,7 +685,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="mltk",
         description=(
-            "Narzędzia paczki ml-training-kit: diagnoza sprzętu, dobór metody, "
+            "Narzędzia paczki finetune-toolkit: diagnoza sprzętu, dobór metody, "
             "ocena datasetu, planowanie konfiguracji, trening i eksport."
         ),
     )

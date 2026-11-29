@@ -1,4 +1,4 @@
-# AGENTS.md - Cross-Harness Guide for ml-training-kit
+# AGENTS.md - Cross-Harness Guide for finetune-toolkit
 
 This repository implements a vendor-agnostic **Training OS** for ML/AI model training across multiple paradigms (weight-free prompt optimization, tabular GBDT/TabPFN, LLM SFT/DPO/Dr.GRPO/OPD, vision/diffusion, time-series, audio, graphs, SciML, and robotics).
 

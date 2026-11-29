@@ -1,4 +1,4 @@
-"""Rejestr i wbudowane adaptery treningowe ml-training-kit."""
+"""Rejestr i wbudowane adaptery treningowe finetune-toolkit."""
 
 from __future__ import annotations
 

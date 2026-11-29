@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 264" width="880" height="264" role="img" aria-label="Pipeline: data flows through data gates (dataset-eval and MinHash decontamination), method decision (select or HPO), supervised training with stop-loss and atomic checkpoints, evaluation with quantization regression gate, and a cloud plan (SkyPilot or Slurm, plan only, never started). Any step may return: do not train.">
+<defs>
+<marker id="aS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker>
+<marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#b91c1c"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="879" height="263" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<g font-family="system-ui, sans-serif">
+<g>
+<rect x="11" y="52" width="128" height="96" rx="9" fill="#f1f5f9" stroke="#94a3b8"/>
+<circle cx="29" cy="70" r="10" fill="#64748b"/>
+<text x="29" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1</text>
+<text x="45" y="75" font-size="13" font-weight="600" fill="#0f172a">Data</text>
+<text x="23" y="100" font-size="11" fill="#475569">raw dataset</text>
+<text x="23" y="116" font-size="11" fill="#475569">JSONL / CSV</text>
+</g>
+<g>
+<rect x="157" y="52" width="128" height="96" rx="9" fill="#f1f5f9" stroke="#94a3b8"/>
+<circle cx="175" cy="70" r="10" fill="#64748b"/>
+<text x="175" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2</text>
+<text x="191" y="75" font-size="13" font-weight="600" fill="#0f172a">Data Gates</text>
+<text x="169" y="100" font-size="11" fill="#475569">dataset-eval +</text>
+<text x="169" y="116" font-size="11" fill="#475569">decontaminate</text>
+<text x="169" y="132" font-size="11" fill="#475569">(MinHash-LSH)</text>
+</g>
+<g>
+<rect x="303" y="52" width="128" height="96" rx="9" fill="#f1f5f9" stroke="#94a3b8"/>
+<circle cx="321" cy="70" r="10" fill="#64748b"/>
+<text x="321" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">3</text>
+<text x="337" y="75" font-size="13" font-weight="600" fill="#0f172a">Method</text>
+<text x="315" y="100" font-size="11" fill="#475569">select / HPO</text>
+<text x="315" y="116" font-size="11" fill="#475569">prompting / RAG</text>
+<text x="315" y="132" font-size="11" fill="#475569">checked first</text>
+</g>
+<g>
+<rect x="449" y="52" width="128" height="96" rx="9" fill="#f1f5f9" stroke="#94a3b8"/>
+<circle cx="467" cy="70" r="10" fill="#64748b"/>
+<text x="467" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">4</text>
+<text x="483" y="75" font-size="13" font-weight="600" fill="#0f172a">Supervised</text>
+<text x="461" y="100" font-size="11" fill="#475569">supervisor +</text>
+<text x="461" y="116" font-size="11" fill="#475569">stop-loss +</text>
+<text x="461" y="132" font-size="11" fill="#475569">atomic ckpts</text>
+</g>
+<g>
+<rect x="595" y="52" width="128" height="96" rx="9" fill="#f1f5f9" stroke="#94a3b8"/>
+<circle cx="613" cy="70" r="10" fill="#64748b"/>
+<text x="613" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">5</text>
+<text x="629" y="75" font-size="13" font-weight="600" fill="#0f172a">Eval + Quant</text>
+<text x="607" y="100" font-size="11" fill="#475569">vs baseline,</text>
+<text x="607" y="116" font-size="11" fill="#475569">int8 with</text>
+<text x="607" y="132" font-size="11" fill="#475569">regression gate</text>
+</g>
+<g>
+<rect x="741" y="52" width="128" height="96" rx="9" fill="#f1f5f9" stroke="#94a3b8"/>
+<circle cx="759" cy="70" r="10" fill="#64748b"/>
+<text x="759" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">6</text>
+<text x="775" y="75" font-size="13" font-weight="600" fill="#0f172a">Cloud Plan</text>
+<text x="753" y="100" font-size="11" fill="#475569">SkyPilot / Slurm</text>
+<text x="753" y="116" font-size="11" fill="#475569">local: plan only</text>
+<text x="753" y="132" font-size="11" fill="#475569">never starts</text>
+</g>
+<g stroke="#475569" stroke-width="1.8" marker-end="url(#aS)">
+<line x1="142" y1="100" x2="153" y2="100"/>
+<line x1="288" y1="100" x2="299" y2="100"/>
+<line x1="434" y1="100" x2="445" y2="100"/>
+<line x1="580" y1="100" x2="591" y2="100"/>
+<line x1="726" y1="100" x2="737" y2="100"/>
+</g>
+<g stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#aR)">
+<line x1="75" y1="151" x2="75" y2="171"/>
+<line x1="221" y1="151" x2="221" y2="171"/>
+<line x1="367" y1="151" x2="367" y2="171"/>
+<line x1="513" y1="151" x2="513" y2="171"/>
+<line x1="659" y1="151" x2="659" y2="171"/>
+<line x1="805" y1="151" x2="805" y2="171"/>
+</g>
+<rect x="70" y="178" width="740" height="34" rx="17" fill="#b91c1c"/>
+<text x="440" y="200" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff" letter-spacing="0.5">any step may return: DO NOT TRAIN</text>
+<g>
+<line x1="312" y1="242" x2="344" y2="242" stroke="#475569" stroke-width="1.8" marker-end="url(#aS)"/>
+<text x="352" y="246" font-size="11" fill="#64748b">proceed</text>
+<line x1="438" y1="242" x2="470" y2="242" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#aR)"/>
+<text x="478" y="246" font-size="11" fill="#64748b">gate stops the flow</text>
+</g>
+</g>
+</svg>

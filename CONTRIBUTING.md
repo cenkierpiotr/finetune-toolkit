@@ -1,6 +1,6 @@
-# Contributing to ml-training-kit
+# Contributing to finetune-toolkit
 
-Thank you for your interest in improving ml-training-kit. This document covers the development setup, how to run the checks, and what every pull request must satisfy before review.
+Thank you for your interest in improving finetune-toolkit. This document covers the development setup, how to run the checks, and what every pull request must satisfy before review.
 
 ## Development setup
 
@@ -12,8 +12,8 @@ Requirements:
 Create a working copy and install the package with the development extras:
 
 ```bash
-git clone https://github.com/cenkierpiotr/ml-training-kit-2.git
-cd ml-training-kit-2
+git clone https://github.com/cenkierpiotr/finetune-toolkit.git
+cd finetune-toolkit
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
@@ -78,6 +78,6 @@ docs: expand the beginner tutorial with a troubleshooting section
 
 ## Where to report issues
 
-- Bugs and feature requests: [GitHub Issues](https://github.com/cenkierpiotr/ml-training-kit-2/issues)
-- Questions and general discussion: [GitHub Discussions](https://github.com/cenkierpiotr/ml-training-kit-2/discussions)
+- Bugs and feature requests: [GitHub Issues](https://github.com/cenkierpiotr/finetune-toolkit/issues)
+- Questions and general discussion: [GitHub Discussions](https://github.com/cenkierpiotr/finetune-toolkit/discussions)
 - Security vulnerabilities: see [SECURITY.md](SECURITY.md). Please do not open public issues for security reports.

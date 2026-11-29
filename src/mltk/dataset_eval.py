@@ -1,4 +1,4 @@
-"""Ocena jakości datasetu i twarda bramka przed treningiem dla ml-training-kit."""
+"""Ocena jakości datasetu i twarda bramka przed treningiem dla finetune-toolkit."""
 
 from __future__ import annotations
 

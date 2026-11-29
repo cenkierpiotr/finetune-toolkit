@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Skaner sekretów dla repozytorium ml-training-kit (HF, OpenAI, Anthropic, GitHub, Slack, Google, GitLab, PyPI, Sentry, npm, W&B, AWS, RunPod, klucze prywatne)."""
+"""Skaner sekretów dla repozytorium finetune-toolkit (HF, OpenAI, Anthropic, GitHub, Slack, Google, GitLab, PyPI, Sentry, npm, W&B, AWS, RunPod, klucze prywatne)."""
 
 from __future__ import annotations
 
@@ -168,7 +168,7 @@ def scan_directory(root: Path | str) -> list[dict[str, Any]]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Skaner sekretów w repozytorium ml-training-kit."
+        description="Skaner sekretów w repozytorium finetune-toolkit."
     )
     parser.add_argument("path", nargs="?", default=".", type=Path, help="Katalog lub plik do przeskanowania.")
     parser.add_argument("--json", action="store_true", dest="as_json", help="Wypisz wynik w formacie JSON.")

@@ -191,7 +191,7 @@ def test_no_private_traces_or_em_dashes_in_plugin_files() -> None:
         assert "\u2014" not in text, f"Znaleziono niedozwolony myślnik em-dash w {path}"
         lower = text.lower()
         # Dozwolony publiczny adres marketplace projektu w instrukcji instalacji.
-        lower = lower.replace("cenkierpiotr/ml-training-kit", "<marketplace-url>")
+        lower = lower.replace("cenkierpiotr/finetune-toolkit", "<marketplace-url>")
         for term in FORBIDDEN_TERMS:
             assert term not in lower, f"Znaleziono niedozwolony ślad '{term}' w {path}"
 

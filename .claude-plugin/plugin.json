@@ -1,8 +1,8 @@
 {
-  "name": "ml-training-kit",
-  "version": "0.1.0",
+  "name": "finetune-toolkit",
+  "version": "1.1.0",
   "author": {
-    "name": "ml-training-kit maintainers"
+    "name": "finetune-toolkit maintainers"
   },
   "description": "Plugin do Claude Code prowadzący krok po kroku przez trening modeli ML i LLM: diagnoza sprzętu, dobór metod, ocena danych, planowanie konfiguracji, bezpieczne checkpointy, ewaluacja i eksport.",
   "license": "MIT",
@@ -18,6 +18,6 @@
     "dataset-evaluation",
     "training"
   ],
-  "privacyPolicyUrl": "https://github.com/cenkierpiotr/ml-training-kit-2",
+  "privacyPolicyUrl": "https://github.com/cenkierpiotr/finetune-toolkit",
   "icon": ".claude-plugin/icon.png"
 }

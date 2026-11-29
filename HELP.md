@@ -1,12 +1,12 @@
-# Samouczek ml-training-kit: pomoc dla początkujących
+# Samouczek finetune-toolkit: pomoc dla początkujących
 
 Narzędzie to koszyk metod treningowych ML (uczenie maszynowe) z bramkami bezpieczeństwa. Nie trzeba mieć GPU. Nic nie uruchomi płatnych zasobów ani nie nadpisze plików bez pytania.
 
 ## Zanim zaczniesz (krok 0)
 
 ```bash
-git clone <adres-repozytorium> ml-training-kit
-cd ml-training-kit
+git clone <adres-repozytorium> finetune-toolkit
+cd finetune-toolkit
 bash scripts/install.sh          # tworzy .venv i instaluje przypięte wersje
 ```
 

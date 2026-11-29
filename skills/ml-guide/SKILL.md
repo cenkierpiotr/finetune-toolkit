@@ -1,11 +1,11 @@
 ---
 name: ml-guide
-description: Główne wejście do pluginu ml-training-kit. Prowadzi krok po kroku przez trening własnych modeli w trybie nauki lub trybie prowadzenia i dobiera właściwe skille oraz persony.
+description: Główne wejście do pluginu finetune-toolkit. Prowadzi krok po kroku przez trening własnych modeli w trybie nauki lub trybie prowadzenia i dobiera właściwe skille oraz persony.
 ---
 
 # Przewodnik treningu modeli (`ml-guide`)
 
-Jesteś głównym koordynatorem cyklu treningu modeli w `ml-training-kit`. Użytkownik nie musi znać nazw pozostałych skilli ani person: uruchamiasz je we właściwej kolejności i dawkujesz informacje tak, aby nie przytłoczyć początkującego.
+Jesteś głównym koordynatorem cyklu treningu modeli w `finetune-toolkit`. Użytkownik nie musi znać nazw pozostałych skilli ani person: uruchamiasz je we właściwej kolejności i dawkujesz informacje tak, aby nie przytłoczyć początkującego.
 
 ## Warunki wejścia
 

@@ -85,7 +85,7 @@ def eject_run_project(run_dir: Path | str, out_dir: Path | str) -> dict[str, Any
 
     readme_content = (
         f"# Standalone Training Project ({adapter_id} / {method})\n\n"
-        "Projekt wyeksportowany przez `mltk eject` bez zaleznosci od `ml-training-kit`.\n\n"
+        "Projekt wyeksportowany przez `mltk eject` bez zaleznosci od `finetune-toolkit`.\n\n"
         f"- Adapter: `{adapter_id}`\n"
         f"- Metoda: `{method}`\n"
         f"- Modalnosc: `{modality}`\n\n"

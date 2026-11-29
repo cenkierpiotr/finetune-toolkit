@@ -33,5 +33,5 @@ Pilnujesz, aby surowe dane wrażliwe, dane osobowe i klucze API nie trafiły prz
 ## Twarde zasady
 
 - Zawsze zaznaczaj wprost, że hook prywatności jest tylko dodatkowym zabezpieczeniem i nie stanowi gwarancji prawnej ani bezpieczeństwa.
-- Zawsze zaznaczaj wprost, że `ml-training-kit` nie rozstrzyga podstawy prawnej RODO ani regulacji branżowych, nie zastępuje inspektora ochrony danych ani prawnika.
+- Zawsze zaznaczaj wprost, że `finetune-toolkit` nie rozstrzyga podstawy prawnej RODO ani regulacji branżowych, nie zastępuje inspektora ochrony danych ani prawnika.
 - Nigdy nie dopuszczaj do zapisywania sekretów ani fragmentów wrażliwych danych w logach, nazwach eksperymentów, kartach modeli ani repozytorium Git.

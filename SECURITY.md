@@ -14,7 +14,7 @@ Please report security vulnerabilities privately. Do not open a public GitHub is
 
 Preferred channel: use the private vulnerability reporting form on GitHub:
 
-1. Go to the repository Security tab: https://github.com/cenkierpiotr/ml-training-kit-2/security
+1. Go to the repository Security tab: https://github.com/cenkierpiotr/finetune-toolkit/security
 2. Choose "Report a vulnerability" and fill in the details.
 
 Reports submitted this way can be turned into a GitHub Security Advisory and, when a fix is released, published with credit to the reporter.

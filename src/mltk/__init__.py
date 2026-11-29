@@ -1,4 +1,4 @@
-"""ml-training-kit (mltk): narzędzia wspierające plugin Claude Code do treningu modeli."""
+"""finetune-toolkit (mltk): narzędzia wspierające plugin Claude Code do treningu modeli."""
 
 from __future__ import annotations
 

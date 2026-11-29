@@ -272,7 +272,7 @@ def run_e2e_example(work_dir: Path | str) -> dict[str, Any]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Uruchamia pełny, samowystarczalny przykład end-to-end ml-training-kit na CPU."
+        description="Uruchamia pełny, samowystarczalny przykład end-to-end finetune-toolkit na CPU."
     )
     parser.add_argument(
         "--work-dir",

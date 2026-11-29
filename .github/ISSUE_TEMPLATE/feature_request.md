@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest a new method, command, pack, or improvement for ml-training-kit
+about: Suggest a new method, command, pack, or improvement for finetune-toolkit
 title: "[Feature]: "
 labels: ["enhancement"]
 assignees: []

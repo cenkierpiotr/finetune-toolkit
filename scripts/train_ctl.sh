@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Kontroler treningu w tle dla ml-training-kit (nohup + flock + PID + log + kod pauzy 75).
+# Kontroler treningu w tle dla finetune-toolkit (nohup + flock + PID + log + kod pauzy 75).
 # Niezależny od sesji Claude Code. Przy resume nigdy nie usuwa ani nie nadpisuje checkpointów.
 
 set -euo pipefail
@@ -89,7 +89,7 @@ launch_training() {
   mkdir -p "$RUN_DIR"
 
   if [[ -f "$DONE_FILE" ]]; then
-    echo "[ml-training-kit] Bieg w ${RUN_DIR} jest już zakończony (istnieje plik DONE)."
+    echo "[finetune-toolkit] Bieg w ${RUN_DIR} jest już zakończony (istnieje plik DONE)."
     exit 0
   fi
 
@@ -99,7 +99,7 @@ launch_training() {
   fi
 
   if is_running; then
-    echo "[ml-training-kit] Trening już działa (PID $(cat "$PID_FILE"))."
+    echo "[finetune-toolkit] Trening już działa (PID $(cat "$PID_FILE"))."
     exit 0
   fi
 
@@ -140,7 +140,7 @@ launch_training() {
 
   local bg_pid=$!
   printf "%s\n" "$bg_pid" > "$PID_FILE"
-  echo "[ml-training-kit] Uruchomiono (${mode}) PID=${bg_pid} | log: ${LOG_FILE}"
+  echo "[finetune-toolkit] Uruchomiono (${mode}) PID=${bg_pid} | log: ${LOG_FILE}"
 }
 
 case "$ACTION" in
@@ -168,11 +168,11 @@ case "$ACTION" in
     ;;
   stop)
     if ! is_running; then
-      echo "[ml-training-kit] Brak aktywnego procesu treningu dla ${RUN_DIR}."
+      echo "[finetune-toolkit] Brak aktywnego procesu treningu dla ${RUN_DIR}."
       exit 0
     fi
     pid="$(cat "$PID_FILE")"
-    echo "[ml-training-kit] Wysyłam SIGTERM do PID=${pid} (oczekiwany zapis checkpointu i kod 75)..."
+    echo "[finetune-toolkit] Wysyłam SIGTERM do PID=${pid} (oczekiwany zapis checkpointu i kod 75)..."
     kill -TERM "$pid"
     for _ in $(seq 1 60); do
       if ! kill -0 "$pid" 2>/dev/null; then
@@ -185,7 +185,7 @@ case "$ACTION" in
       exit 1
     fi
     last_rc="$(cat "$EXIT_FILE" 2>/dev/null || echo unknown)"
-    echo "[ml-training-kit] Zatrzymano PID=${pid} (kod wyjścia: ${last_rc})."
+    echo "[finetune-toolkit] Zatrzymano PID=${pid} (kod wyjścia: ${last_rc})."
     ;;
   *)
     echo "[BŁĄD] Nieznana akcja: ${ACTION}" >&2

@@ -927,7 +927,7 @@ def run_training(cfg: TrainConfig) -> dict[str, Any]:
 
 def _build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Odporny silnik treningowy ml-training-kit (atomowe checkpointy, SIGTERM=75)."
+        description="Odporny silnik treningowy finetune-toolkit (atomowe checkpointy, SIGTERM=75)."
     )
     parser.add_argument("--run-dir", required=True, type=Path)
     parser.add_argument("--train-file", required=True, type=Path)

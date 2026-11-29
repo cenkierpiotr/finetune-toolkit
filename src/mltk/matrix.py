@@ -90,7 +90,7 @@ def render_matrix_html(rows: list[dict[str, Any]]) -> str:
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>ml-training-kit Method Matrix</title>
+<title>finetune-toolkit Method Matrix</title>
 <style>
 body {{ font-family: system-ui, sans-serif; margin: 24px; background: #0f172a; color: #e2e8f0; }}
 .controls {{ display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }}
@@ -104,7 +104,7 @@ th {{ background: #1e293b; position: sticky; top: 0; }}
 </style>
 </head>
 <body>
-<h1>ml-training-kit: Macierz Metod i Trust Tiers (<span id="count">{len(rows)}</span>)</h1>
+<h1>finetune-toolkit: Macierz Metod i Trust Tiers (<span id="count">{len(rows)}</span>)</h1>
 <div class="controls">
   <input id="q" type="search" placeholder="Szukaj metody lub narzedzia...">
   <select id="mod"><option value="">Wszystkie modalnosci</option>{mod_opts}</select>

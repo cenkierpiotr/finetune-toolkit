@@ -1,4 +1,4 @@
-"""Diagnoza sprzętu i środowiska Python dla ml-training-kit."""
+"""Diagnoza sprzętu i środowiska Python dla finetune-toolkit."""
 
 from __future__ import annotations
 

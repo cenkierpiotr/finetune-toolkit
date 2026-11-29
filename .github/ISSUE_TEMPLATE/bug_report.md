@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report something in ml-training-kit that is broken or behaves incorrectly
+about: Report something in finetune-toolkit that is broken or behaves incorrectly
 title: "[Bug]: "
 labels: ["bug"]
 assignees: []
@@ -61,8 +61,8 @@ body:
   - type: input
     id: mltk-version
     attributes:
-      label: ml-training-kit version
-      description: Output of `pip show ml-training-kit` or the repo commit you run from.
+      label: finetune-toolkit version
+      description: Output of `pip show finetune-toolkit` or the repo commit you run from.
       placeholder: 0.1.0
     validations:
       required: true

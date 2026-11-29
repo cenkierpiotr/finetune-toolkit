@@ -1,13 +1,13 @@
-# ml-training-kit
+# finetune-toolkit
 
-[![CI](https://github.com/cenkierpiotr/ml-training-kit-2/actions/workflows/ci.yml/badge.svg)](https://github.com/cenkierpiotr/ml-training-kit-2/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-139%20PASS-brightgreen)](https://github.com/cenkierpiotr/ml-training-kit-2/actions/workflows/ci.yml)
+[![CI](https://github.com/cenkierpiotr/finetune-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/cenkierpiotr/finetune-toolkit/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-139%20PASS-brightgreen)](https://github.com/cenkierpiotr/finetune-toolkit/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Plugin do Claude Code, który uczy i prowadzi krok po kroku przez trening własnych modeli ML/LLM: od diagnozy sprzętu i wyboru metody, przez bramkę jakości danych i planowanie konfiguracji, po bezpieczny trening z atomowymi checkpointami, ewaluację i eksport gotowego modelu. Krótko: wytrenuj swój pierwszy model, nie tracąc pieniędzy, danych ani pracy.
 
-[English version below](#ml-training-kit-english)
+[English version below](#finetune-toolkit-english)
 
 ## Problem i rozwiązanie
 
@@ -39,9 +39,9 @@ Plugin prowadzi krok po kroku przez cały cykl życia własnego modelu: diagnoza
 | Axolotl | framework do trenowania: gotowe konfiguracje YAML, multimetody |
 | Unsloth | framework do trenowania: przyspieszone, oszczędne fine-tuningi |
 | LLaMA-Factory | framework do trenowania: UI, wiele metod i modeli |
-| ml-training-kit | warstwa **decyzji** nad frameworkami: katalog 32 frameworków i 124 metod, 12 adapterów, bramka danych i dekontaminacja, "nie trenuj" jako legalny wynik, twarda zgoda na koszty, pełny e2e na CPU bez wydawania pieniędzy; launchery tylko planują, nigdy nie startują nic płatnego |
+| finetune-toolkit | warstwa **decyzji** nad frameworkami: katalog 32 frameworków i 124 metod, 12 adapterów, bramka danych i dekontaminacja, "nie trenuj" jako legalny wynik, twarda zgoda na koszty, pełny e2e na CPU bez wydawania pieniędzy; launchery tylko planują, nigdy nie startują nic płatnego |
 
-ml-training-kit nie konkuruje z tymi narzędziami. Wybiera między nimi: sprawdza sprzęt i dane, mówi czy trenować w ogóle, a potem podpowiada właściwy framework i generuje dla niego plan.
+finetune-toolkit nie konkuruje z tymi narzędziami. Wybiera między nimi: sprawdza sprzęt i dane, mówi czy trenować w ogóle, a potem podpowiada właściwy framework i generuje dla niego plan.
 
 ## Szybki start
 
@@ -49,19 +49,19 @@ Trzy sposoby instalacji:
 
 ```bash
 # 1. Klonowanie repo i instalacja skryptem (venv + przypięte zależności)
-git clone https://github.com/cenkierpiotr/ml-training-kit-2 ml-training-kit
-cd ml-training-kit
+git clone https://github.com/cenkierpiotr/finetune-toolkit finetune-toolkit
+cd finetune-toolkit
 bash scripts/install.sh
 ```
 
 ```bash
 # 2. Instalacja jako plugin Claude Code (2.1.275+)
-/plugin install ml-training-kit --marketplace cenkierpiotr/ml-training-kit-2
+/plugin install finetune-toolkit --marketplace cenkierpiotr/finetune-toolkit
 ```
 
 ```bash
 # 3. Uruchomienie z katalogu lokalnego bez instalacji
-claude --plugin-dir /sciezka/do/ml-training-kit
+claude --plugin-dir /sciezka/do/finetune-toolkit
 ```
 
 Po instalacji:
@@ -84,6 +84,8 @@ W sesji Claude wystarczy napisać, np.: „Pomóż mi wytrenować własny model,
 4. **Plan i trening**: `mltk plan` dobiera konfigurację pod sprzęt, cel, czas i profil (szybki test, zbalansowany, najlepsza jakość), z jawną niepewnością, kolejnością reakcji na OOM i ostrzeżeniem, że zmiana konfiguracji po OOM wymaga nowego katalogu biegu (fingerprint). Potem `mltk train` lub `scripts/train_ctl.sh` prowadzą trening z atomowymi checkpointami i obsługą pauzy.
 5. **Ewaluacja i eksport**: wynik porównywany z baseline; `mltk export` scala adapter LoRA, zapisuje `safetensors` + tokenizer i testuje świeże wczytanie z inferencją.
 
+<p align="center"><img src="docs/img/pipeline.svg" alt="Pipeline: bramki danych, trening pod nadzorem, ewaluacja z kwantyzacją, plan chmury; kazdy krok moze zwrocic DO NOT TRAIN"></p>
+
 ## Katalog metod: 124 karty w 13 rodzinach
 
 Każda karta w `catalog/methods.yaml` opisuje: kiedy używać, kiedy **nie** używać, format danych, podpowiedź wolumenu, wymagany sprzęt, narzędzie, metryki, częste błędy, źródło i status weryfikacji (przetestowane / szablon nieprzetestowany / tylko opis).
@@ -104,6 +106,10 @@ Każda karta w `catalog/methods.yaml` opisuje: kiedy używać, kiedy **nie** uż
 **9 person**: `ml-mentor`, `model-architect`, `data-engineer`, `training-engineer`, `debugging-detective`, `evaluation-reviewer`, `export-deployment-engineer`, `cloud-cost-controller`, `privacy-guardian`.
 
 **Komendy CLI (`mltk`)**: `doctor`, `catalog`, `select`, `dataset-eval`, `plan`, `train`, `resume-test`, `export`, `secret-scan`, `loop`, `eject`, `matrix` oraz komendy Etapu 2B:
+
+- `loop` - autonomiczna pętla eksperymentalna (prompt lub wagi) z ustalonym budżetem iteracji i czasu; każda iteracja kończy się decyzją KEEP (promocja + eksport) lub REVERT (powrót do Planu z kolejnym kandydatem).
+
+<p align="center"><img src="docs/img/loop.svg" alt="Petla eksperymentalna: Plan, Train, Eval, decyzja KEEP (promote + export) lub REVERT (powrot do Plan z kolejnym kandydatem)"></p>
 
 - `decontaminate` - bramka MinHash-LSH wykrywająca wyciek pytań eval do treningu (raport PASS/FAIL).
 - `synthesize` - deterministyczny, offline szkielet par SFT/DPO z wierszy JSONL.
@@ -140,6 +146,8 @@ Domyślnie używaj danych publicznych lub syntetycznych. Nie umieszczaj wrażliw
 
 **Nieprzetestowane lokalnie**: szablony treningu na GPU NVIDIA/AMD i Apple MPS (oparte na przypiętej dokumentacji; wymagają smoke testu i `mltk resume-test` na docelowym sprzęcie), moduł obrazów i tabel poza ścieżką LLM, zdalne MCP. Pełna tabela: `docs/verification-status.md`.
 
+<p align="center"><img src="docs/img/matrix.svg" alt="Trust tiers adapterow: verified_cpu (3 adaptery testowane e2e), verified_gpu (bramka w planach), runnable/experimental (9 pakietow plany JSON)"></p>
+
 ## Dokumentacja i przykłady
 
 - [Samouczek dla początkujących (HELP.md)](HELP.md) - wszystkie funkcje repo krok po kroku, prostym językiem, ze ścieżkami pierwszego treningu i sekcją „gdy coś nie działa”.
@@ -166,10 +174,10 @@ Licencja: MIT (LICENSE). Repozytorium i dokumentacja udostępnione na warunkach 
 
 ---
 
-# ml-training-kit (English)
+# finetune-toolkit (English)
 
-[![CI](https://github.com/cenkierpiotr/ml-training-kit-2/actions/workflows/ci.yml/badge.svg)](https://github.com/cenkierpiotr/ml-training-kit-2/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-139%20PASS-brightgreen)](https://github.com/cenkierpiotr/ml-training-kit-2/actions/workflows/ci.yml)
+[![CI](https://github.com/cenkierpiotr/finetune-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/cenkierpiotr/finetune-toolkit/actions/workflows/ci.yml)
+[![Tests](https://img.shields.io/badge/tests-139%20PASS-brightgreen)](https://github.com/cenkierpiotr/finetune-toolkit/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -205,9 +213,9 @@ The plugin guides you step by step through the entire lifecycle of your own mode
 | Axolotl | a training framework: ready-made YAML configs, many methods |
 | Unsloth | a training framework: fast, memory-efficient fine-tuning |
 | LLaMA-Factory | a training framework: UI, many methods and models |
-| ml-training-kit | a decision layer **above** the frameworks: a catalog of 32 frameworks and 124 methods, 12 adapters, a data gate and decontamination, "do not train" as a legal outcome, hard consent to costs, a full CPU e2e without spending money; launchers only plan, they never start anything paid |
+| finetune-toolkit | a decision layer **above** the frameworks: a catalog of 32 frameworks and 124 methods, 12 adapters, a data gate and decontamination, "do not train" as a legal outcome, hard consent to costs, a full CPU e2e without spending money; launchers only plan, they never start anything paid |
 
-ml-training-kit does not compete with these tools. It chooses between them: it checks your hardware and data, tells you whether to train at all, then points you to the right framework and generates a plan for it.
+finetune-toolkit does not compete with these tools. It chooses between them: it checks your hardware and data, tells you whether to train at all, then points you to the right framework and generates a plan for it.
 
 ## Quick start
 
@@ -215,19 +223,19 @@ Three ways to install:
 
 ```bash
 # 1. Clone the repo and install with the script (venv + pinned dependencies)
-git clone https://github.com/cenkierpiotr/ml-training-kit-2 ml-training-kit
-cd ml-training-kit
+git clone https://github.com/cenkierpiotr/finetune-toolkit finetune-toolkit
+cd finetune-toolkit
 bash scripts/install.sh
 ```
 
 ```bash
 # 2. Install as a Claude Code plugin (2.1.275+)
-/plugin install ml-training-kit --marketplace cenkierpiotr/ml-training-kit-2
+/plugin install finetune-toolkit --marketplace cenkierpiotr/finetune-toolkit
 ```
 
 ```bash
 # 3. Run from a local directory without installation
-claude --plugin-dir /path/to/ml-training-kit
+claude --plugin-dir /path/to/finetune-toolkit
 ```
 
 After installation:
@@ -250,6 +258,8 @@ In a Claude session, simply write, for example: "Help me train my own model, let
 4. **Plan and training**: `mltk plan` picks a configuration for your hardware, goal, time, and profile (quick test, balanced, best quality), with explicit uncertainty, an OOM reaction order, and a warning that changing the configuration after OOM requires a new run directory (fingerprint). Then `mltk train` or `scripts/train_ctl.sh` run training with atomic checkpoints and pause handling.
 5. **Evaluation and export**: the result is compared against the baseline; `mltk export` merges the LoRA adapter, saves `safetensors` + tokenizer, and tests a fresh load with inference.
 
+<p align="center"><img src="docs/img/pipeline.svg" alt="Pipeline: data gates, supervised training, evaluation with quantization, cloud plan; any step may return DO NOT TRAIN"></p>
+
 ## Method catalog: 124 cards in 13 families
 
 Each card in `catalog/methods.yaml` describes: when to use it, when **not** to use it, data format, volume hint, required hardware, tool, metrics, common mistakes, source, and verification status (tested / untested template / description only).
@@ -270,6 +280,10 @@ Each card in `catalog/methods.yaml` describes: when to use it, when **not** to u
 **9 personas**: `ml-mentor`, `model-architect`, `data-engineer`, `training-engineer`, `debugging-detective`, `evaluation-reviewer`, `export-deployment-engineer`, `cloud-cost-controller`, `privacy-guardian`.
 
 **CLI commands (`mltk`)**: `doctor`, `catalog`, `select`, `dataset-eval`, `plan`, `train`, `resume-test`, `export`, `secret-scan`, `loop`, `eject`, `matrix` plus the Stage 2B commands:
+
+- `loop` - autonomous experiment loop (prompt or weights) with a fixed budget of iterations and time; each iteration ends with a KEEP decision (promote + export) or REVERT (return to Plan with the next candidate).
+
+<p align="center"><img src="docs/img/loop.svg" alt="Experiment loop: Plan, Train, Eval, KEEP decision (promote + export) or REVERT (return to Plan with the next candidate)"></p>
 
 - `decontaminate` - MinHash-LSH gate detecting eval question leakage into training data (PASS/FAIL report).
 - `synthesize` - deterministic, offline SFT/DPO pair skeleton from JSONL rows.
@@ -305,6 +319,8 @@ By default, use public or synthetic data. Do not place sensitive data in logs, e
 **Tested** (139 automated tests + live runs): full CPU end-to-end path, rule selector, data gate, planner, trainer (including the "interrupt and resume" test), export with inference.
 
 **Not tested locally**: NVIDIA/AMD GPU and Apple MPS training templates (based on pinned documentation; require a smoke test and `mltk resume-test` on the target hardware), the image and table module outside the LLM path, remote MCP. Full table: `docs/verification-status.md`.
+
+<p align="center"><img src="docs/img/matrix.svg" alt="Adapter trust tiers: verified_cpu (3 adapters tested e2e), verified_gpu (planned gate), runnable/experimental (9 packs, JSON plans only)"></p>
 
 ## Documentation and examples
 
