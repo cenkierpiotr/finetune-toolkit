@@ -45,8 +45,9 @@ jobs:
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: ${{ matrix.python-version }}
-          cache: pip
-          cache-dependency-path: pyproject.toml
+          # Bez cache pip: na self-hosted runnerze site-packages w toolcache
+          # i ~/.cache/pip zostaja lokalnie miedzy runami (instalacja to no-op),
+          # a upload 3.6GB stacku torch/cuda do Actions Cache trwalby ~30+ min.
 
       - name: Install package with pinned dependencies
         run: |
