@@ -19,6 +19,11 @@ env:
   # Testy leniwie probuja importowac torch; wymuszenie threadow zapobiega
   # nadmiernemu spawnowi workerow na shared runnerze.
   OMP_NUM_THREADS: 2
+  # Self-hosted runner: w ~/.local/lib/python3.12 lezy prywatny, stary stack
+  # nvidia (nvshmem 3.4.5 z marca) ktory zaslania nowy z toolcache (3.7.2) i
+  # lamie import torch symbolem nvshmem_selected_device_transport. User-site
+  # (jak python -s) wylatuje z resolucji - CI ma uzywac wylacznie toolcache.
+  PYTHONNOUSERSITE: "1"
 
 jobs:
   test:
