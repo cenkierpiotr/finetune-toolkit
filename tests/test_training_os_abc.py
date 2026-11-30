@@ -12,6 +12,8 @@ import time
 
 import pytest
 
+from _privacy_terms import private_terms
+
 from mltk.adapters import RunSpec, get_default_registry
 from mltk.adapters._runner_tabular import TabularResumeError, run_tabular_training
 from mltk.catalog import load_catalog, load_frameworks
@@ -315,6 +317,7 @@ def test_catalog_four_axes_and_frameworks_and_no_forbidden_terms() -> None:
     forbidden = [
         "\u2014",
         "/config/",
+        *private_terms(),
     ]
     files_to_scan = [
         REPO_ROOT / "AGENTS.md",

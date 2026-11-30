@@ -9,6 +9,8 @@ import subprocess
 from pathlib import Path
 
 import pytest
+
+from _privacy_terms import private_terms
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -39,9 +41,7 @@ EXPECTED_PERSONAS = [
     "privacy-guardian",
 ]
 
-FORBIDDEN_TERMS = [
-    "/config/",
-]
+FORBIDDEN_TERMS = ["/config/", *private_terms()]
 
 
 def _parse_frontmatter(path: Path) -> tuple[dict, str]:
