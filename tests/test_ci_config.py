@@ -98,8 +98,13 @@ def test_ci_workflow_artifact_retention_and_matrix() -> None:
     assert data["jobs"]["test"]["strategy"]["fail-fast"] is False
 
     setup = next(s for s in steps if "setup-python" in str(s.get("uses", "")))
-    assert setup["with"].get("cache") == "pip", "setup-python ma wlaczyc cache: pip"
-    assert setup["with"].get("cache-dependency-path") == "pyproject.toml"
+    # Self-hosted runner: cache pip w Actions Cache to upload ~3.6 GB stacku
+    # torch/CUDA w post-stepie (8+ min). Site-packages zostaja lokalnie.
+    assert "cache" not in setup["with"], (
+        "setup-python na self-hosted runnerze nie moze wlaczac cache pip"
+    )
+    assert "self-hosted" in data["jobs"]["test"]["runs-on"]
+    assert data["env"].get("PYTHONNOUSERSITE") == "1"
 
 
 def test_ci_workflow_python_matches_pyproject_requirement() -> None:
