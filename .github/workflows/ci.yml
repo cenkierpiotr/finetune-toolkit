@@ -29,6 +29,9 @@ jobs:
   test:
     name: Test (Python ${{ matrix.python-version }})
     runs-on: [self-hosted, finetune-dell]
+    # Repo publiczne + self-hosted runner: PR z obcego forka nie moze
+    # wykonac kodu na self-hosted runnerze. PR-y z tego repo (w tym dependabot) przechodza.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     timeout-minutes: 25
     strategy:
       fail-fast: false
