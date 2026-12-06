@@ -27,7 +27,7 @@ Changelog = "https://github.com/cenkierpiotr/finetune-toolkit/blob/main/CHANGELO
 [project.optional-dependencies]
 llm-cpu = [
     "torch==2.15.0",
-    "transformers==5.24.1",
+    "transformers==5.25.1",
     "trl==1.19.0",
     "peft==0.22.0",
     "datasets==5.2.0",
