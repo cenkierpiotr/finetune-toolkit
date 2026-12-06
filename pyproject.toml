@@ -37,7 +37,7 @@ llm-axolotl = [
     "axolotl==0.21.1",
 ]
 llm-unsloth = [
-    "unsloth==2026.11.12",
+    "unsloth==2026.11.13",
 ]
 vision = [
     "timm==1.0.31",
