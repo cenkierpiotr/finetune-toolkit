@@ -44,7 +44,7 @@ vision = [
     "monai==1.6.2",
 ]
 tracking = [
-    "mlflow==3.18.0",
+    "mlflow==3.18.2",
 ]
 pack-weightfree = [
     "dspy>=2.6.0",
